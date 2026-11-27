@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIM Perumahan Griya Asri</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --navy:#102f59;
+ --navy2:#173d6b;
+ --green:#229b7c;
+ --green2:#e5f5ef;
+ --bg:#f3f5f7;
+ --text:#26364b;
+ --muted:#8b96a5;
+ --line:#e5e9ee;
+ --white:#fff;
+}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text);font-size:12px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:185px;min-width:185px;background:linear-gradient(160deg,#102f59,#0d294d);color:#fff;padding:18px 12px}
+.brand{font-size:11px;font-weight:bold;margin:0 5px 20px;line-height:1.5}
+.brand strong{display:block;font-size:17px}
+.nav a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#eaf1f8;padding:9px 8px;margin:3px 0;border-radius:5px;font-size:10px;font-weight:bold;cursor:pointer}
+.nav a:hover,.nav a.active{background:var(--green);color:white}
+.main{flex:1;min-width:0;padding:20px 18px}
+.page{display:none}
+.page.active{display:block}
+.heading{font-size:21px;font-weight:600;margin:0 0 3px}
+.subtitle{font-size:10px;color:#9aa4b0;margin:0 0 15px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:11px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 5px #1d35530a}
+.card{padding:12px}
+.card small{font-size:9px;color:#28384b}
+.value{font-size:23px;color:var(--green);font-weight:600;margin-top:6px}
+.panel{padding:12px;margin-bottom:11px}
+.panel h2{font-size:12px;font-weight:600;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:9px}
+th{background:#f2f4f7;color:#435166;text-align:left;font-weight:600}
+td,th{padding:8px 6px;border-bottom:1px solid #edf0f3}
+.status{display:inline-block;padding:3px 7px;border-radius:10px;font-size:8px;font-weight:bold;white-space:nowrap}
+.lunas{background:#d9f3e8;color:#15946e}
+.belum{background:#fff0d9;color:#d28a26}
+.proses{background:#deedff;color:#2876c7}
+.menunggak{background:#ffe1e1;color:#d34c4c}
+.link{color:var(--green);font-size:9px;font-weight:bold;cursor:pointer;text-decoration:none}
+.btn{border:0;background:var(--green);color:#fff;padding:8px 12px;border-radius:5px;font-size:10px;font-weight:bold}
+.btn:hover{filter:brightness(.95)}
+.btn.light{background:#fff;color:#2876c7;border:1px solid #a9c8e8}
+.btn.outline{background:#fff;color:var(--green);border:1px solid #a7d9c8}
+.btn.gray{background:#edf0f4;color:#59687b}
+.btn.danger{background:#fff0f0;color:#c54d4d;border:1px solid #f0caca}
+.btn.small{padding:5px 9px;font-size:9px}
+.field label{display:block;font-size:9px;font-weight:bold;margin:0 0 5px}
+input,select,textarea{width:100%;padding:8px 9px;border:1px solid #dce2e8;border-radius:5px;background:#fff;color:#34445a;font-size:10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.field{margin-bottom:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.actions .field{flex:1;min-width:140px;margin:0}
+.search{position:relative}
+.search input{padding-left:28px}
+.search:before{content:"⌕";position:absolute;left:10px;top:6px;font-size:17px;color:#8491a1}
+.pagination{display:flex;justify-content:center;align-items:center;gap:6px;margin:13px 0 2px}
+.pagination button{border:1px solid #dce2e8;background:white;color:#526176;border-radius:4px;padding:5px 9px;font-size:9px}
+.pagination button.active{background:var(--green);color:white;border-color:var(--green)}
+.table-wrap{overflow-x:auto}
+.table-wrap table{min-width:560px}
+.note{background:#e9f7f1;color:#168765;padding:10px;border-radius:5px;font-size:10px;margin-top:10px}
+.form-panel{padding:14px}
+.payment-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.summary-title{font-size:12px;font-weight:bold;margin-bottom:17px}
+.summary-label{font-size:9px;color:#85909e;margin:14px 0 5px}
+.summary-money{font-size:20px;font-weight:bold;color:#f09a21}
+.summary-money.green{color:var(--green)}
+.summary-status{background:#edf8f3;padding:10px;border-radius:5px;color:#168765;font-size:10px;margin-top:10px}
+.divider{border:0;border-top:1px solid var(--line);margin:17px 0}
+.login-page{min-height:calc(100vh - 40px);display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border-radius:7px;overflow:hidden;box-shadow:0 3px 15px #102f5910}
+.login-hero{background:linear-gradient(145deg,#102f59,#163d68);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;position:relative;overflow:hidden}
+.login-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a2348 0%,transparent 75%);opacity:.5}
+.house-icon{font-size:90px;line-height:1;z-index:1}
+.hero-title{font-size:40px;font-weight:bold;z-index:1;margin:5px 0}
+.hero-subtitle{font-size:18px;font-weight:bold;z-index:1}
+.hero-bottom{position:absolute;bottom:0;left:0;right:0;height:95px;background:linear-gradient(0deg,#0b2545,#0b254500)}
+.login-side{display:grid;place-items:center;padding:25px;background:#f5f6f8}
+.login-box{width:min(100%,350px);background:white;padding:24px 22px;border-radius:6px}
+.login-box h2{font-size:19px;margin:0 0 17px}
+.login-box .field{margin-bottom:14px}
+.login-box .btn{width:100%;padding:10px}
+.remember{display:flex;align-items:center;gap:5px;font-size:10px;margin:3px 0 17px}
+.remember input{width:auto;margin:0}
+.chart{height:155px;display:flex;align-items:end;gap:14px;padding:10px 8px 25px;border-bottom:1px solid var(--line)}
+.bar{flex:1;background:var(--green);border-radius:3px 3px 0 0;position:relative;min-width:12px}
+.bar span{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);font-size:8px;color:#788698;white-space:nowrap}
+.track{height:7px;background:#edf0f3;border-radius:8px;margin:6px 0 13px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--green)}
+.pagination-info{font-size:9px;color:#8793a1;margin-top:12px}
+@media(max-width:850px){
+ .sidebar{width:155px;min-width:155px}
+ .main{padding:14px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .app{display:block}
+ .sidebar{width:100%;padding:12px}
+ .brand{margin-bottom:9px}
+ .nav{display:flex;overflow-x:auto;gap:3px}
+ .nav a{white-space:nowrap}
+ .main{padding:12px}
+ .payment-layout{grid-template-columns:1fr}
+ .login-page{grid-template-columns:1fr}
+ .login-hero{min-height:230px}
+ .hero-title{font-size:30px}
+ .house-icon{font-size:60px}
+ .fields{grid-template-columns:1fr}
+}
+@media print{
+ .sidebar,.no-print{display:none!important}
+ .main{padding:0}
+ .page{display:none!important}
+ #laporan{display:block!important}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="brand">SIM Perumahan<strong>Griya Asri</strong></div>
+ <nav class="nav">
+  <a class="active" data-page="dashboard">▦ Dashboard</a>
+  <a data-page="penghuni">♙ Data Penghuni</a>
+  <a data-page="unit">▣ Data Unit</a>
+  <a data-page="tagihan">▤ Tagihan</a>
+  <a data-page="pembayaran">▣ Pembayaran</a>
+  <a data-page="keluhan">▧ Keluhan</a>
+  <a data-page="laporan">▥ Laporan</a>
+  <a data-page="pimpinan">▦ Dashboard Pimpinan</a>
+  <a data-page="beranda">⌂ Beranda Penghuni</a>
+  <a data-page="login">⇥ Keluar / Login</a>
+ </nav>
+</aside>
+
+<main class="main">
+
+<!-- LOGIN -->
+<section class="page" id="login">
+ <div class="login-page">
+  <div class="login-hero">
+   <div class="house-icon">⌂</div>
+   <div class="hero-title">Griya Asri</div>
+   <div class="hero-subtitle">Sistem Informasi Manajemen Perumahan</div>
+   <div class="hero-bottom"></div>
+  </div>
+  <div class="login-side">
+   <form class="login-box" id="loginForm">
+    <h2>Masuk ke Akun</h2>
+    <div class="field">
+     <label>Nama pengguna</label>
+     <input placeholder="Masukkan nama pengguna" required>
+    </div>
+    <div class="field">
+     <label>Kata sandi</label>
+     <input type="password" placeholder="Masukkan kata sandi" required>
+    </div>
+    <label class="remember"><input type="checkbox"> Ingat saya</label>
+    <button class="btn">Masuk</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<!-- DASHBOARD ADMIN -->
+<section class="page active" id="dashboard">
+ <h1 class="heading">Dashboard Admin</h1>
+ <p class="subtitle">Ringkasan informasi dan aktivitas terbaru perumahan.</p>
+
+ <div class="cards">
+  <div class="card"><small>Penghuni aktif</small><div class="value">45</div></div>
+  <div class="card"><small>Tagihan belum lunas</small><div class="value">12</div></div>
+  <div class="card"><small>Total tunggakan</small><div class="value">Rp 18,45 jt</div></div>
+  <div class="card"><small>Keluhan aktif</small><div class="value">5</div></div>
+ </div>
+
+ <div class="grid">
+  <div class="panel">
+   <h2>Pembayaran Terbaru</h2>
+   <div class="table-wrap">
+   <table>
+    <tr><th>Tanggal</th><th>Penghuni</th><th>Unit</th><th>Jenis</th><th>Jumlah</th><th>Status</th></tr>
+    <tr><td>21 Mei 2024</td><td>Budi Santoso</td><td>A-12</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td><span class="status lunas">Lunas</span></td></tr>
+    <tr><td>21 Mei 2024</td><td>Siti Rahma</td><td>B-07</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td><span class="status belum">Belum lunas</span></td></tr>
+    <tr><td>20 Mei 2024</td><td>Andi Pratama</td><td>C-03</td><td>Air</td><td>Rp 120.000</td><td><span class="status proses">Diproses</span></td></tr>
+    <tr><td>20 Mei 2024</td><td>Dewi Lestari</td><td>A-05</td><td>Listrik</td><td>Rp 200.000</td><td><span class="status menunggak">Menunggak</span></td></tr>
+    <tr><td>19 Mei 2024</td><td>Rudi Hermawan</td><td>B-15</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td><span class="status lunas">Lunas</span></td></tr>
+   </table>
+   </div>
+   <p><a class="link" data-go="pembayaran">Lihat semua pembayaran</a></p>
+  </div>
+
+  <div class="panel">
+   <h2>Keluhan Terbaru</h2>
+   <div class="table-wrap">
+   <table>
+    <tr><th>Tanggal</th><th>Keluhan</th><th>Status</th><th>Aksi</th></tr>
+    <tr><td>21 Mei 2024</td><td>Lampu jalan mati di blok B</td><td><span class="status proses">Diproses</span></td><td><a class="link" data-go="keluhan">Ubah status</a></td></tr>
+    <tr><td>20 Mei 2024</td><td>Saluran air tersumbat</td><td><span class="status belum">Belum lunas</span></td><td><a class="link" data-go="keluhan">Ubah status</a></td></tr>
+    <tr><td>20 Mei 2024</td><td>Pintu gerbang rusak</td><td><span class="status menunggak">Menunggak</span></td><td><a class="link" data-go="keluhan">Ubah status</a></td></tr>
+    <tr><td>19 Mei 2024</td><td>Sampah tidak terangkat</td><td><span class="status proses">Diproses</span></td><td><a class="link" data-go="keluhan">Ubah status</a></td></tr>
+    <tr><td>17 Mei 2024</td><td>Kebocoran atap rumah</td><td><span class="status belum">Belum lunas</span></td><td><a class="link" data-go="keluhan">Ubah status</a></td></tr>
+   </table>
+   </div>
+   <p><a class="link" data-go="keluhan">Lihat semua keluhan</a></p>
+  </div>
+ </div>
+</section>
+
+<!-- DATA PENGHUNI -->
+<section class="page" id="penghuni">
+ <h1 class="heading">Data Penghuni</h1>
+ <p class="subtitle">Kelola informasi dan status tagihan penghuni perumahan.</p>
+ <div class="panel">
+  <div class="actions">
+   <div class="field search"><input id="searchResident" placeholder="Cari nama penghuni atau unit"></div>
+   <div class="field">
+    <select id="statusFilter">
+     <option value="">Semua Status</option>
+     <option>Lunas</option><option>Belum lunas</option><option>Diproses</option><option>Menunggak</option>
+    </select>
+   </div>
+   <button class="btn" onclick="addResident()">＋ Tambah Penghuni</button>
+  </div>
+  <div class="table-wrap">
+  <table id="residentTable">
+   <thead><tr><th>ID</th><th>Nama Penghuni</th><th>Unit</th><th>No. HP</th><th>Status Tagihan</th><th>Aksi</th></tr></thead>
+   <tbody>
+    <tr><td>P001</td><td>Budi Santoso</td><td>A-12</td><td>0812 3456 7890</td><td><span class="status lunas">Lunas</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td></tr>
+    <tr><td>P002</td><td>Siti Rahma</td><td>B-07</td><td>0812 2222 3333</td><td><span class="status belum">Belum lunas</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td></tr>
+    <tr><td>P003</td><td>Andi Pratama</td><td>C-03</td><td>0813 4444 5555</td><td><span class="status proses">Diproses</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td></tr>
+    <tr><td>P004</td><td>Dewi Lestari</td><td>A-05</td><td>0813 6666 7777</td><td><span class="status menunggak">Menunggak</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td></tr>
+    <tr><td>P005</td><td>Rudi Hermawan</td><td>B-15</td><td>0812 8888 9999</td><td><span class="status lunas">Lunas</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td></tr>
+    <tr><td>P006</td><td>Maya Putri</td><td>C-11</td><td>0813 1010 2020</td><td><span class="status belum">Belum lunas</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td></tr>
+    <tr><td>P007</td><td>Agus Setiawan</td><td>A-01</td><td>0812 3030 4040</td><td><span class="status proses">Diproses</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td></tr>
+    <tr><td>P008</td><td>Nurul Azizah</td><td>B-09</td><td>0813 5050 6060</td><td><span class="status menunggak">Menunggak</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td></tr>
+   </tbody>
+  </table>
+  </div>
+  <div class="pagination">
+   <button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>›</button>
+  </div>
+ </div>
+</section>
+
+<!-- DATA UNIT -->
+<section class="page" id="unit">
+ <h1 class="heading">Data Unit</h1>
+ <p class="subtitle">Informasi unit rumah Perumahan Griya Asri.</p>
+ <div class="panel">
+  <div class="actions">
+   <div class="field search"><input placeholder="Cari nomor unit atau nama penghuni"></div>
+   <button class="btn" onclick="alert('Tambah unit (simulasi)')">＋ Tambah Unit</button>
+  </div>
+  <div class="table-wrap">
+  <table>
+   <tr><th>No.</th><th>Nomor Unit</th><th>Nama Penghuni</th><th>Status Unit</th><th>Aksi</th></tr>
+   <tr><td>1</td><td>A-12</td><td>Budi Santoso</td><td><span class="status lunas">Terisi</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button></td></tr>
+   <tr><td>2</td><td>B-07</td><td>Siti Rahma</td><td><span class="status lunas">Terisi</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button></td></tr>
+   <tr><td>3</td><td>C-03</td><td>Andi Pratama</td><td><span class="status lunas">Terisi</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button></td></tr>
+   <tr><td>4</td><td>A-05</td><td>Dewi Lestari</td><td><span class="status lunas">Terisi</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button></td></tr>
+   <tr><td>5</td><td>B-15</td><td>Rudi Hermawan</td><td><span class="status lunas">Terisi</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button></td></tr>
+  </table>
+  </div>
+ </div>
+</section>
+
+<!-- TAGIHAN -->
+<section class="page" id="tagihan">
+ <h1 class="heading">Tagihan</h1>
+ <p class="subtitle">Kelola tagihan iuran dan kebutuhan perumahan.</p>
+ <div class="panel">
+  <div class="actions">
+   <div class="field"><input placeholder="Cari nama penghuni atau unit"></div>
+   <div class="field"><select><option>Semua Status</option><option>Lunas</option><option>Belum lunas</option></select></div>
+   <button class="btn" onclick="alert('Tambah tagihan (simulasi)')">＋ Buat Tagihan</button>
+  </div>
+  <div class="table-wrap">
+  <table>
+   <tr><th>Nama Penghuni</th><th>Unit</th><th>Jenis Tagihan</th><th>Jumlah</th><th>Jatuh Tempo</th><th>Status</th></tr>
+   <tr><td>Budi Santoso</td><td>A-12</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td>25 Mei 2024</td><td><span class="status lunas">Lunas</span></td></tr>
+   <tr><td>Siti Rahma</td><td>B-07</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td>25 Mei 2024</td><td><span class="status belum">Belum lunas</span></td></tr>
+   <tr><td>Andi Pratama</td><td>C-03</td><td>Air</td><td>Rp 120.000</td><td>25 Mei 2024</td><td><span class="status proses">Diproses</span></td></tr>
+   <tr><td>Dewi Lestari</td><td>A-05</td><td>Listrik</td><td>Rp 200.000</td><td>25 Mei 2024</td><td><span class="status menunggak">Menunggak</span></td></tr>
+   <tr><td>Rudi Hermawan</td><td>B-15</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td>25 Mei 2024</td><td><span class="status lunas">Lunas</span></td></tr>
+  </table>
+  </div>
+ </div>
+</section>
+
+<!-- PEMBAYARAN -->
+<section class="page" id="pembayaran">
+ <h1 class="heading">Form Catat Pembayaran</h1>
+ <p class="subtitle">Input pembayaran dan lihat ringkasan status tagihan secara real-time.</p>
+ <div class="payment-layout">
+  <div class="panel form-panel">
+   <form id="paymentForm">
+    <div class="fields">
+     <div class="field">
+      <label>Penghuni</label>
+      <select><option>Budi Santoso (A-12)</option><option>Siti Rahma (B-07)</option><option>Andi Pratama (C-03)</option><option>Dewi Lestari (A-05)</option><option>Rudi Hermawan (B-15)</option></select>
+     </div>
+     <div class="field">
+      <label>Tagihan</label>
+      <select><option>Iuran Bulanan Mei 2024</option><option>Tagihan Air</option><option>Tagihan Listrik</option></select>
+     </div>
+     <div class="field">
+      <label>Nominal tagihan</label>
+      <input id="nominal" value="Rp 250.000" readonly>
+     </div>
+     <div class="field">
+      <label>Tanggal pembayaran</label>
+      <input type="date" value="2024-05-21">
+     </div>
+     <div class="field">
+      <label>Jumlah dibayar</label>
+      <input id="dibayar" type="number" value="250000">
+     </div>
+     <div class="field">
+      <label>Metode pembayaran</label>
+      <div style="padding:8px 0;font-size:10px">
+       <label><input type="radio" name="metode" value="Tunai" checked style="width:auto"> Tunai</label>
+       <label><input type="radio" name="metode" value="Transfer" style="width:auto"> Transfer</label>
+       <label><input type="radio" name="metode" value="QRIS" style="width:auto"> QRIS</label>
+      </div>
+     </div>
+     <div class="field">
+      <label>Status verifikasi</label>
+      <select><option>Diproses</option><option>Lunas</option></select>
+     </div>
+     <div class="field">
+      <label>Catatan</label>
+      <textarea rows="2" placeholder="Pembayaran diterima di loket."></textarea>
+     </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+     <button type="reset" class="btn gray">Batal</button>
+     <button class="btn">Simpan</button>
+    </div>
+   </form>
+  </div>
+
+  <div class="panel">
+   <div class="summary-title">Ringkasan Tagihan</div>
+   <div class="summary-label">Sebelum pembayaran</div>
+   <div style="display:flex;justify-content:space-between;align-items:center">
+    <span style="font-size:10px;color:#738095">Status tagihan</span>
+    <span class="status belum">Belum Lunas</span>
+   </div>
+   <div class="summary-label">Sisa tagihan</div>
+   <div class="summary-money" id="sisaAwal">Rp 150.000</div>
+   <hr class="divider">
+   <div style="text-align:center;color:var(--green);font-size:20px">↓</div>
+   <div class="summary-status">Setelah pembayaran <span class="status lunas" style="float:right">Lunas</span></div>
+   <div class="summary-label">Sisa tagihan</div>
+   <div class="summary-money green" id="sisaAkhir">Rp 0</div>
+   <div class="note" id="paymentNotice">Pembayaran berhasil dicatat. Status tagihan diperbarui menjadi Lunas.</div>
+  </div>
+ </div>
+</section>
+
+<!-- KELUHAN -->
+<section class="page" id="keluhan">
+ <h1 class="heading">Keluhan</h1>
+ <p class="subtitle">Kelola laporan dan keluhan dari penghuni perumahan.</p>
+ <div class="panel">
+  <div class="actions">
+   <div class="field search"><input placeholder="Cari keluhan atau nama penghuni"></div>
+   <div class="field"><select><option>Semua Status</option><option>Belum diproses</option><option>Diproses</option><option>Selesai</option></select></div>
+  </div>
+  <div class="table-wrap">
+  <table>
+   <tr><th>Tanggal</th><th>Penghuni</th><th>Keluhan</th><th>Status</th><th>Aksi</th></tr>
+   <tr><td>21 Mei 2024</td><td>Andi Pratama</td><td>Lampu jalan mati di blok B</td><td><span class="status proses">Diproses</span></td><td><select><option>Diproses</option><option>Selesai</option></select></td></tr>
+   <tr><td>20 Mei 2024</td><td>Siti Rahma</td><td>Saluran air tersumbat</td><td><span class="status belum">Belum diproses</span></td><td><select><option>Belum diproses</option><option>Diproses</option><option>Selesai</option></select></td></tr>
+   <tr><td>20 Mei 2024</td><td>Budi Santoso</td><td>Pintu gerbang rusak</td><td><span class="status menunggak">Menunggak</span></td><td><select><option>Menunggak</option><option>Diproses</option><option>Selesai</option></select></td></tr>
+   <tr><td>19 Mei 2024</td><td>Dewi Lestari</td><td>Sampah tidak terangkat</td><td><span class="status proses">Diproses</span></td><td><select><option>Diproses</option><option>Selesai</option></select></td></tr>
+   <tr><td>17 Mei 2024</td><td>Rudi Hermawan</td><td>Kebocoran atap rumah</td><td><span class="status belum">Belum diproses</span></td><td><select><option>Belum diproses</option><option>Diproses</option><option>Selesai</option></select></td></tr>
+  </table>
+  </div>
+ </div>
+</section>
+
+<!-- LAPORAN -->
+<section class="page" id="laporan">
+ <h1 class="heading">Laporan</h1>
+ <p class="subtitle">Laporan pembayaran dan tagihan Perumahan Griya Asri.</p>
+ <div class="panel">
+  <div class="fields">
+   <div class="field"><label>Periode</label><input type="text" value="01 Mei 2024 - 31 Mei 2024"></div>
+   <div class="field"><label>Jenis Tagihan</label><select><option>Semua Jenis</option><option>Iuran Bulanan</option><option>Air</option><option>Listrik</option></select></div>
+   <div class="field"><label>Status</label><select><option>Semua Status</option><option>Lunas</option><option>Belum lunas</option></select></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn">Tampilkan</button>
+   <button class="btn gray no-print" onclick="window.print()">Cetak PDF</button>
+   <button class="btn gray no-print" onclick="alert('Ekspor Excel (simulasi)')">Excel</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="table-wrap">
+  <table>
+   <tr><th>Tanggal</th><th>Penghuni</th><th>Unit</th><th>Jenis Tagihan</th><th>Jumlah</th><th>Status</th></tr>
+   <tr><td>21 Mei 2024</td><td>Budi Santoso</td><td>A-12</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td><span class="status lunas">Lunas</span></td></tr>
+   <tr><td>21 Mei 2024</td><td>Siti Rahma</td><td>B-07</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td><span class="status belum">Belum lunas</span></td></tr>
+   <tr><td>20 Mei 2024</td><td>Andi Pratama</td><td>C-03</td><td>Air</td><td>Rp 120.000</td><td><span class="status proses">Diproses</span></td></tr>
+   <tr><td>20 Mei 2024</td><td>Dewi Lestari</td><td>A-05</td><td>Listrik</td><td>Rp 200.000</td><td><span class="status menunggak">Menunggak</span></td></tr>
+   <tr><td>19 Mei 2024</td><td>Rudi Hermawan</td><td>B-15</td><td>Iuran Bulanan</td><td>Rp 250.000</td><td><span class="status lunas">Lunas</span></td></tr>
+  </table>
+  </div>
+  <div style="margin-top:17px;font-weight:bold">Total Rp 1.070.000</div>
+  <p class="subtitle">5 transaksi</p>
+ </div>
+</section>
+
+<!-- DASHBOARD PIMPINAN -->
+<section class="page" id="pimpinan">
+ <h1 class="heading">Dashboard Pimpinan</h1>
+ <p class="subtitle">Ringkasan informasi untuk Ketua Perumahan Griya Asri.</p>
+ <div class="cards">
+  <div class="card"><small>Persentase pembayaran</small><div class="value">82%</div></div>
+  <div class="card"><small>Total tunggakan</small><div class="value">Rp 18,45 jt</div></div>
+  <div class="card"><small>Keluhan selesai</small><div class="value">14/19</div></div>
+  <div class="card"><small>Rata-rata penanganan</small><div class="value">4,2 hari</div></div>
+ </div>
+ <div class="grid">
+  <div class="panel">
+   <h2>Pembayaran 6 Bulan Terakhir</h2>
+   <div class="chart">
+    <div class="bar" style="height:55%"><span>Des 2023</span></div>
+    <div class="bar" style="height:62%"><span>Jan 2024</span></div>
+    <div class="bar" style="height:68%"><span>Feb 2024</span></div>
+    <div class="bar" style="height:72%"><span>Mar 2024</span></div>
+    <div class="bar" style="height:77%"><span>Apr 2024</span></div>
+    <div class="bar" style="height:82%"><span>Mei 2024</span></div>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Status Keluhan</h2>
+   <p>Selesai — 14 (43%)</p><div class="track"><i style="width:43%"></i></div>
+   <p>Diproses — 7 (22%)</p><div class="track"><i style="width:22%"></i></div>
+   <p>Belum diproses — 5 (16%)</p><div class="track"><i style="width:16%"></i></div>
+   <p>Menunggak — 3 (9%)</p><div class="track"><i style="width:9%"></i></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Prioritas Tindak Lanjut</h2>
+  <table>
+   <tr><th>No.</th><th>Prioritas</th><th>Keterangan</th></tr>
+   <tr><td>1</td><td>Saluran air</td><td>Penanganan saluran air tersumbat</td></tr>
+   <tr><td>2</td><td>Kebersihan</td><td>Pengelolaan sampah dan kebersihan lingkungan</td></tr>
+   <tr><td>3</td><td>Perbaikan rumah</td><td>Monitoring kebocoran atap rumah</td></tr>
+   <tr><td>4</td><td>Tunggakan</td><td>Pembayaran tunggakan blok B dan C</td></tr>
+   <tr><td>5</td><td>Keamanan</td><td>Perbaikan pintu gerbang rusak</td></tr>
+  </table>
+ </div>
+</section>
+
+<!-- BERANDA PENGHUNI -->
+<section class="page" id="beranda">
+ <h1 class="heading">Beranda Penghuni</h1>
+ <p class="subtitle">Selamat datang di Sistem Informasi Perumahan Griya Asri.</p>
+ <div class="cards">
+  <div class="card"><small>Tagihan Aktif</small><div class="value">Rp 150.000</div><small>Iuran Lingkungan Nov 2026</small></div>
+  <div class="card"><small>Status Tagihan</small><div class="value" style="font-size:19px">Belum lunas</div></div>
+  <div class="card"><small>Riwayat Pembayaran</small><div class="value">5</div></div>
+  <div class="card"><small>Keluhan Saya</small><div class="value">4</div></div>
+ </div>
+ <div class="grid">
+  <div class="panel">
+   <h2>Riwayat Pembayaran Saya</h2>
+   <div class="table-wrap">
+   <table>
+    <tr><th>Bulan</th><th>Jenis Tagihan</th><th>Jumlah</th><th>Status</th></tr>
+    <tr><td>Oktober 2026</td><td>Iuran Lingkungan</td><td>Rp 150.000</td><td><span class="status lunas">Lunas</span></td></tr>
+    <tr><td>September 2026</td><td>Iuran Lingkungan</td><td>Rp 150.000</td><td><span class="status lunas">Lunas</span></td></tr>
+    <tr><td>Agustus 2026</td><td>Iuran Lingkungan</td><td>Rp 150.000</td><td><span class="status lunas">Lunas</span></td></tr>
+    <tr><td>Juli 2026</td><td>Iuran Lingkungan</td><td>Rp 150.000</td><td><span class="status lunas">Lunas</span></td></tr>
+    <tr><td>Juni 2026</td><td>Iuran Lingkungan</td><td>Rp 150.000</td><td><span class="status lunas">Lunas</span></td></tr>
+   </table>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Ajukan Keluhan</h2>
+   <form id="complaintForm">
+    <div class="field"><label>Kategori Keluhan</label><select required><option value="">Pilih kategori</option><option>Fasilitas umum</option><option>Kebersihan</option><option>Keamanan</option><option>Saluran air</option></select></div>
+    <div class="field"><label>Deskripsi Keluhan</label><textarea rows="4" placeholder="Tuliskan keluhan Anda..." required></textarea></div>
+    <button class="btn">Kirim Keluhan</button>
+   </form>
+   <div id="complaintNotice"></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Keluhan Saya</h2>
+  <table>
+   <tr><th>No.</th><th>Keluhan</th><th>Status</th></tr>
+   <tr><td>1</td><td>Saluran air tersumbat</td><td><span class="status belum">Belum diproses</span></td></tr>
+   <tr><td>2</td><td>Lampu jalan mati di blok B</td><td><span class="status proses">Diproses</span></td></tr>
+   <tr><td>3</td><td>Pintu gerbang rusak</td><td><span class="status menunggak">Menunggak</span></td></tr>
+   <tr><td>4</td><td>Sampah tidak terangkat</td><td><span class="status lunas">Selesai</span></td></tr>
+  </table>
+ </div>
+ <div class="panel">
+  <h2>Pengumuman</h2>
+  <p>Informasi dan pengumuman terbaru dari pengelola perumahan akan ditampilkan di sini.</p>
+ </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// Navigasi halaman
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.toggle('active',p.id===id);
+ });
+ document.querySelectorAll('.nav a').forEach(a=>{
+  a.classList.toggle('active',a.dataset.page===id);
+ });
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-page]').forEach(a=>{
+ a.addEventListener('click',()=>openPage(a.dataset.page));
+});
+document.querySelectorAll('[data-go]').forEach(a=>{
+ a.addEventListener('click',()=>openPage(a.dataset.go));
+});
+
+// Login simulasi
+document.getElementById('loginForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ openPage('dashboard');
+});
+
+// Pencarian dan filter penghuni
+function filterResidents(){
+ const keyword=document.getElementById('searchResident').value.toLowerCase();
+ const status=document.getElementById('statusFilter').value.toLowerCase();
+ document.querySelectorAll('#residentTable tbody tr').forEach(row=>{
+  const text=row.innerText.toLowerCase();
+  row.style.display=text.includes(keyword)&&(!status||text.includes(status))?'':'none';
+ });
+}
+document.getElementById('searchResident').addEventListener('input',filterResidents);
+document.getElementById('statusFilter').addEventListener('change',filterResidents);
+
+// Tambah penghuni simulasi
+function addResident(){
+ const nama=prompt('Masukkan nama penghuni:');
+ if(!nama)return;
+ const unit=prompt('Masukkan nomor unit:');
+ if(!unit)return;
+ const tbody=document.querySelector('#residentTable tbody');
+ const nomor=tbody.rows.length+1;
+ const id='P'+String(nomor).padStart(3,'0');
+ const row=tbody.insertRow();
+ row.innerHTML=`<td>${id}</td><td>${nama}</td><td>${unit}</td><td>-</td><td><span class="status belum">Belum lunas</span></td><td><button class="btn small light">Lihat</button> <button class="btn small outline">Ubah</button> <button class="btn small light">Riwayat</button></td>`;
+}
+
+// Simulasi pembayaran
+document.getElementById('paymentForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const nominal=250000;
+ const bayar=Number(document.getElementById('dibayar').value);
+ const sisa=Math.max(0,nominal-bayar);
+ document.getElementById('sisaAkhir').textContent='Rp '+sisa.toLocaleString('id-ID');
+ document.getElementById('paymentNotice').textContent=sisa===0?'Pembayaran berhasil dicatat. Status tagihan diperbarui menjadi Lunas.':'Pembayaran dicatat. Masih terdapat sisa tagihan.';
+});
+
+// Simulasi keluhan
+document.getElementById('complaintForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ document.getElementById('complaintNotice').innerHTML='<div class="note">Keluhan berhasil dikirim.</div>';
+ this.reset();
+});
+</script>
+</body>
+</html>
